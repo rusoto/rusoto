@@ -8,7 +8,7 @@ name = "rusoto_mq"
 readme = "README.md"
 repository = "https://github.com/rusoto/rusoto"
 version = "0.48.0"
-homepage = "https://www.rusoto.org/"
+homepage = "https://rusoto.github.io/"
 edition = "2018"
 exclude = ["test_resources/*"]
 [package.metadata.docs.rs]

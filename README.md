@@ -48,7 +48,7 @@ rusoto_s3 = "0.48.0"
 
 ## Migration notes
 
-Breaking changes and migration details are documented at [https://rusoto.org/migrations.html](https://rusoto.org/migrations.html).
+Breaking changes and migration details are documented at [https://rusoto.github.io/migrations.html](https://rusoto.github.io/migrations.html).
 
 Note that from v0.43.0 onward, Rusoto uses Rust's `std::future::Future`, and the Tokio 0.2 ecosystem. From v0.46.0 onward, Rusoto uses the Tokio 1.0 ecosystem.
 
@@ -124,7 +124,7 @@ See [LICENSE][license] for details.
 
 [api-documentation]: https://docs.rs/rusoto_core "API documentation"
 [license]: https://github.com/rusoto/rusoto/blob/master/LICENSE "MIT License"
-[rusoto-help]: https://www.rusoto.org/help.html "Getting help with Rusoto"
-[rusoto-overview]: https://www.rusoto.org/ "Rusoto overview"
-[supported-aws-services]: https://www.rusoto.org/supported-aws-services.html "List of AWS services supported by Rusoto"
+[rusoto-help]: https://rusoto.github.io/help.html "Getting help with Rusoto"
+[rusoto-overview]: https://rusoto.github.io/ "Rusoto overview"
+[supported-aws-services]: https://rusoto.github.io/supported-aws-services.html "List of AWS services supported by Rusoto"
 [discord-invite]: https://discordapp.com/invite/WMJ4DWp "Discord channel invite"

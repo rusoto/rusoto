@@ -33,7 +33,7 @@ git submodule update
 
 You are now ready to build the project with `cargo build`.
 Remember to include the appropriate feature flags for the AWS services you want to use.
-See [rusoto.org](https://www.rusoto.org/supported-aws-services.html) for a table of available services and their Cargo feature names.
+See [the Rusoto site](https://rusoto.github.io/supported-aws-services.html) for a table of available services and their Cargo feature names.
 
 ### Building after initial setup
 

@@ -10,7 +10,7 @@ authors = [
 ]
 license = "MIT"
 repository = "https://github.com/rusoto/rusoto"
-homepage = "https://www.rusoto.org/"
+homepage = "https://rusoto.github.io/"
 edition = "2018"
 
 [profile.dev]

@@ -135,7 +135,7 @@ pub fn generate_services(
                 readme: Some("README.md".into()),
                 repository: Some("https://github.com/rusoto/rusoto".into()),
                 version: service_config.version.clone(),
-                homepage: Some("https://www.rusoto.org/".into()),
+                homepage: Some("https://rusoto.github.io/".into()),
                 edition: "2018".into(),
                 exclude: Some(vec!["test_resources/*".into()]),
                 metadata: toml::toml! {
@@ -214,9 +214,9 @@ See [LICENSE][license] for details.
 [api-documentation]: https://docs.rs/{crate_name} "API documentation"
 [license]: https://github.com/rusoto/rusoto/blob/master/LICENSE "MIT License"
 [contributing]: https://github.com/rusoto/rusoto/blob/master/CONTRIBUTING.md "Contributing Guide"
-[rusoto-help]: https://www.rusoto.org/help.html "Getting help with Rusoto"
-[rusoto-overview]: https://www.rusoto.org/ "Rusoto overview"
-[supported-aws-services]: https://www.rusoto.org/supported-aws-services.html "List of AWS services supported by Rusoto"
+[rusoto-help]: https://rusoto.github.io/help.html "Getting help with Rusoto"
+[rusoto-overview]: https://rusoto.github.io/ "Rusoto overview"
+[supported-aws-services]: https://rusoto.github.io/supported-aws-services.html "List of AWS services supported by Rusoto"
         "##,
                  short_name = service.service_type_name(),
                  aws_name = service.full_name(),
