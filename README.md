@@ -18,19 +18,32 @@ You may be looking for:
 * [API documentation][api-documentation]
 * [Getting help with Rusoto][rusoto-help]
 
-## Maintenance status
+## Rusoto is no longer maintained
 
-⚠️ Rusoto is in **maintenance mode.** ⚠️
+⚠️ **Rusoto is end-of-life. Please do not start new projects with it.** ⚠️
 
-The current maintainers only have the bandwidth to review dependency bumps and
-obvious bugfixes. Our bandwidth for reviewing new features is extremely limited.
+v0.48.0 (April 2022) was the final release. No one is reviewing pull requests,
+triaging issues or publishing fixes, including security fixes. All Rusoto crates
+are flagged as unmaintained by
+[RUSTSEC-2022-0071](https://rustsec.org/advisories/RUSTSEC-2022-0071.html).
 
-While you are welcome to submit PRs that implement new features or refactor
-existing code, they are unlikely to be merged unless we can find more active
-maintainers.
+Use the official [AWS SDK for Rust](https://github.com/awslabs/aws-sdk-rust)
+instead. It is maintained by AWS, covers every AWS service, and has been
+generally available since November 2023.
 
-Please see [Meta: future of Rusoto (#1651)](https://github.com/rusoto/rusoto/issues/1651)
-for details.
+If you still depend on Rusoto, be aware that:
+
+* Regions and services launched after April 2022 are missing. Newer regions can
+  only be reached with `Region::Custom`.
+* Known bugs in credential handling and request signing remain open in the
+  issue tracker and will not be fixed here.
+* The `rusoto.org` domain is no longer controlled by this project. Links
+  published with older crate versions point there; do not trust its content. The
+  original site is preserved at <https://rusoto.github.io/>.
+
+Thank you to everyone who contributed to, maintained and used Rusoto. See
+[Meta: future of Rusoto (#1651)](https://github.com/rusoto/rusoto/issues/1651)
+for the history.
 
 ## Installation
 
