@@ -375,24 +375,24 @@ fn parse_credentials_file(
         let lower_case_line = unwrapped_line.to_ascii_lowercase().to_string();
 
         if lower_case_line.contains("aws_access_key_id") && access_key.is_none() {
-            let v: Vec<&str> = unwrapped_line.split('=').collect();
-            if !v.is_empty() {
+            let v: Vec<&str> = unwrapped_line.splitn(2, '=').collect();
+            if v.len() == 2 {
                 access_key = Some(v[1].trim_matches(' ').to_string());
             }
         } else if lower_case_line.contains("aws_secret_access_key") && secret_key.is_none() {
-            let v: Vec<&str> = unwrapped_line.split('=').collect();
-            if !v.is_empty() {
+            let v: Vec<&str> = unwrapped_line.splitn(2, '=').collect();
+            if v.len() == 2 {
                 secret_key = Some(v[1].trim_matches(' ').to_string());
             }
         } else if lower_case_line.contains("aws_session_token") && token.is_none() {
-            let v: Vec<&str> = unwrapped_line.split('=').collect();
-            if !v.is_empty() {
+            let v: Vec<&str> = unwrapped_line.splitn(2, '=').collect();
+            if v.len() == 2 {
                 token = Some(v[1].trim_matches(' ').to_string());
             }
         } else if lower_case_line.contains("aws_security_token") {
             if token.is_none() {
-                let v: Vec<&str> = unwrapped_line.split('=').collect();
-                if !v.is_empty() {
+                let v: Vec<&str> = unwrapped_line.splitn(2, '=').collect();
+                if v.len() == 2 {
                     token = Some(v[1].trim_matches(' ').to_string());
                 }
             }
@@ -429,6 +429,7 @@ fn parse_command_str(s: &str) -> Result<Command, CredentialsError> {
 #[cfg(test)]
 mod tests {
     use std::env;
+    use std::io::Write;
     use std::path::Path;
 
     use super::*;
@@ -503,6 +504,29 @@ mod tests {
             .expect("No Default profile in default_profile_credentials");
         assert_eq!(default_profile.aws_access_key_id(), "foo");
         assert_eq!(default_profile.aws_secret_access_key(), "bar");
+    }
+
+    #[test]
+    fn parse_credentials_file_preserves_equals_in_values() {
+        let mut credentials = tempfile::NamedTempFile::new().unwrap();
+        credentials
+            .write_all(
+                b"[default]\n\
+                  aws_access_key_id = access_key\n\
+                  aws_secret_access_key = secret=with=equals\n\
+                  aws_session_token = token=with==\n",
+            )
+            .unwrap();
+
+        let profiles = super::parse_credentials_file(credentials.path()).unwrap();
+        let default_profile = profiles.get(DEFAULT).unwrap();
+
+        assert_eq!(default_profile.aws_access_key_id(), "access_key");
+        assert_eq!(
+            default_profile.aws_secret_access_key(),
+            "secret=with=equals"
+        );
+        assert_eq!(default_profile.token().as_deref(), Some("token=with=="));
     }
 
     #[test]
